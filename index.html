@@ -109,6 +109,17 @@
 <script>// Enter the business email address that should receive support requests.
 // Leave blank to let visitors prepare and copy their request.
 window.CORELINK_CONFIG = { contactEmail: "" };
+  document.addEventListener("submit", function(e) {
+    if (e.target.id !== "request-form") return;
+    e.stopImmediatePropagation();
+    e.target.action = "https://formsubmit.co/muhammad@nextgenitservices.ca";
+    e.target.method = "POST";
+}, true);
+
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelector("#form-submit").textContent = "Send Support Request";
+    document.querySelector("#contact-note").textContent = "Submit your request to our support team.";
+});
 
 "use strict";
 const icons = {
